@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun Baru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            color: #333;
+        }
+
+        .container { 
+            background: white; 
+            width: 100%; 
+            max-width: 480px; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); 
+            border-top: 5px solid #00c853; /* Aksen Hijau Sukses */
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #2c3e50; 
+            margin: 0 0 5px 0; 
+            font-weight: 600;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group { margin-bottom: 20px; position: relative; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 500; 
+            font-size: 13px; 
+            color: #34495e; 
+            margin-left: 5px;
+        }
+
+        /* Styling Input dengan Icon */
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bdc3c7;
+            transition: 0.3s;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 14px 15px 14px 45px; /* Padding kiri besar untuk icon */
+            border: 2px solid #ecf0f1; 
+            border-radius: 12px; 
+            font-size: 14px; 
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #fdfdfd;
+        }
+
+        /* Efek saat diketik */
+        input:focus, select:focus { 
+            border-color: #00c853; 
+            outline: none; 
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 200, 83, 0.1);
+        }
+        
+        input:focus + i, .input-wrapper input:focus ~ i {
+            color: #00c853; /* Icon jadi hijau saat fokus */
+        }
+
+        /* Error Style yang lebih lembut */
+        .error-msg { 
+            color: #e74c3c; 
+            font-size: 12px; 
+            margin-top: 8px; 
+            display: none; 
+            font-weight: 500; 
+            background: #fdecea;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e74c3c;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .input-error { 
+            border-color: #e74c3c !important; 
+            background-color: #fff !important; 
+        }
+
+        .input-error ~ i { color: #e74c3c !important; }
+
+        /* Tombol Keren */
+        button.btn-submit { 
+            width: 100%; 
+            padding: 16px; 
+            background: linear-gradient(to right, #11998e, #38ef7d); 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            font-size: 16px; 
+            transition: 0.3s; 
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        button.btn-submit:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4); 
+        }
+
+        button.btn-submit:disabled { 
+            background: #bdc3c7; 
+            cursor: not-allowed; 
+            transform: none; 
+            box-shadow: none;
+        }
+
+        .wajib { color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Daftar Akun VIP</h2>
+    <p class="subtitle">Lengkapi data untuk akses fitur premium</p>
+
+    <form id="myForm">
+        
+        <div class="form-group">
+            <label>Username <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="text" name="Username" id="inputUsername" placeholder="Buat username unik" required>
+                <i class="fas fa-user"></i>
+            </div>
+            <div id="usernameError" class="error-msg">⚠️ Username ini sudah terpakai! Ganti yang lain.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Password <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="text" name="Password" id="inputPass" placeholder="Minimal 6 karakter" required>
+                <i class="fas fa-lock"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Konfirmasi Password <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="text" name="Confirm_Password" id="inputConfirmPass" placeholder="Ulangi password" required>
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div id="passError" class="error-msg">⚠️ Password tidak sama! Harap ketik ulang.</div>
+        </div>
+
+        <div class="form-group">
+            <label>WhatsApp / Ponsel <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="number" name="No_HP" placeholder="Contoh: 0812xxxx" required>
+                <i class="fas fa-phone-alt"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Email Aktif <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="email" name="Email" placeholder="nama@email.com" required>
+                <i class="fas fa-envelope"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Metode Pembayaran <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <select name="Bank" required>
+                    <option value="" disabled selected>Pilih Bank / E-Wallet</option>
+                <option value="DANA">DANA</option>
+                <option value="OVO">OVO</option>
+                <option value="GOPAY">GOPAY</option>
+                <option value="LINKAJA">LINKAJA</option>
+                <option value="BCA">BCA</option>
+                <option value="MANDIRI">MANDIRI</option>
+                <option value="BRI">BRI</option>
+                <option value="BNI">BNI</option>
+                <option value="CIMB">CIMB NIAGA</option>
+                <option value="SEABANK">SEABANK</option>
+                <option value="JAGO">JAGO</option>
+                <option value="MAYBANK">MAYBANK</option>
+                <option value="BSI">BSI</option>
+                <option value="DANAMON">DANAMON</option>
+                </select>
+                <i class="fas fa-university"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Pemilik Rekening <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="text" name="Nama_Rekening" placeholder="Sesuai buku tabungan" required>
+                <i class="fas fa-id-card"></i>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label>Nomor Rekening <span class="wajib">*</span></label>
+            <div class="input-wrapper">
+                <input type="number" name="No_Rekening" id="inputRekening" placeholder="Nomor rekening" required>
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <div id="rekeningError" class="error-msg">⚠️ Nomor rekening ini sudah terdaftar sebelumnya!</div>
+        </div>
+
+        <button type="submit" class="btn-submit">DAFTAR SEKARANG</button>
+    </form>
+</div>
+
+<script>
+    const sheetMonkeyURL = 'https://api.sheetmonkey.io/form/reR4spkUkF1NeHacL5ieBX'; 
+    const sheetID = '1lx8J1Hq7tlCwAQazsRTjPVzVz14tC6NsVohJPbFu0Ek'; 
+
+    const form = document.getElementById('myForm');
+    
+    // INPUTS
+    const inputUsername = document.getElementById('inputUsername');
+    const inputRekening = document.getElementById('inputRekening');
+    const inputPass = document.getElementById('inputPass');
+    const inputConfirmPass = document.getElementById('inputConfirmPass');
+    
+    const errorUser = document.getElementById('usernameError');
+    const errorRek = document.getElementById('rekeningError');
+    const errorPass = document.getElementById('passError');
+    
+    const btnSubmit = form.querySelector('button');
+
+    function checkDataInSheet(columnLetter, valueToCheck) {
+        return new Promise((resolve, reject) => {
+            const targetVal = valueToCheck.trim().toLowerCase();
+            const callbackName = 'jsonp_' + columnLetter + '_' + Math.round(100000 * Math.random());
+            
+            window[callbackName] = function(json) {
+                let found = false;
+                if (json && json.table && json.table.rows) {
+                    const rows = json.table.rows;
+                    for (let i = 0; i < rows.length; i++) {
+                        if (rows[i].c && rows[i].c[0]) { 
+                            const dbVal = String(rows[i].c[0].v).toLowerCase().trim();
+                            if (dbVal === targetVal) {
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                delete window[callbackName];
+                document.body.removeChild(script);
+                resolve(found);
+            };
+
+            const script = document.createElement('script');
+            script.src = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=responseHandler:${callbackName}&tq=select%20${columnLetter}`;
+            script.onerror = function() { resolve(false); };
+            document.body.appendChild(script);
+        });
+    }
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault(); 
+        
+        const username = inputUsername.value;
+        const rekening = inputRekening.value;
+        const pass = inputPass.value;
+        const confirmPass = inputConfirmPass.value;
+
+        // RESET UI
+        inputUsername.classList.remove('input-error');
+        inputRekening.classList.remove('input-error');
+        inputConfirmPass.classList.remove('input-error');
+        errorUser.style.display = 'none';
+        errorRek.style.display = 'none';
+        errorPass.style.display = 'none';
+        
+        // VALIDASI PASS LOKAL
+        if (pass !== confirmPass) {
+            inputConfirmPass.classList.add('input-error');
+            errorPass.style.display = 'block';
+            inputConfirmPass.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            inputConfirmPass.focus();
+            return;
+        }
+
+        btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sedang Mengecek...';
+        btnSubmit.disabled = true;
+
+        try {
+            // CEK USERNAME
+            const isUserExist = await checkDataInSheet('B', username);
+            if (isUserExist) {
+                btnSubmit.innerHTML = 'DAFTAR SEKARANG';
+                btnSubmit.disabled = false;
+                inputUsername.classList.add('input-error');
+                errorUser.style.display = 'block';
+                inputUsername.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inputUsername.focus();
+                return;
+            }
+
+            // CEK REKENING
+            const isRekExist = await checkDataInSheet('I', rekening);
+            if (isRekExist) {
+                btnSubmit.innerHTML = 'DAFTAR SEKARANG';
+                btnSubmit.disabled = false;
+                inputRekening.classList.add('input-error');
+                errorRek.style.display = 'block';
+                inputRekening.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inputRekening.focus();
+                return;
+            }
+
+            // KIRIM DATA
+            btnSubmit.innerHTML = '<i class="fas fa-paper-plane"></i> Memproses Data...';
+            
+            const formData = new FormData(form);
+            fetch(sheetMonkeyURL, { method: 'POST', body: formData })
+            .then(response => {
+                if (response.ok) {
+                     window.location.href = `success.html?user=${encodeURIComponent(username)}&pass=${encodeURIComponent(pass)}`;
+                } else { throw new Error('Gagal'); }
+            })
+            .catch(() => {
+                alert('Gagal mengirim data. Cek koneksi internet.');
+                btnSubmit.innerHTML = 'DAFTAR SEKARANG';
+                btnSubmit.disabled = false;
+            });
+
+        } catch (err) {
+            btnSubmit.innerHTML = 'DAFTAR SEKARANG';
+            btnSubmit.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>

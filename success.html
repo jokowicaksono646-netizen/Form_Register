@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Berhasil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* INI PERBAIKANNYA: Reset agar padding tidak menambah lebar elemen */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 400px; 
+            padding: 40px 30px; /* Padding kiri kanan 30px */
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        /* Garis Hiasan Atas */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #00b09b, #96c93d);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            font-size: 60px;
+            color: #00c853;
+            margin-bottom: 15px;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h2 { margin: 0; color: #2c3e50; font-size: 22px; font-weight: 700; }
+        p.desc { color: #7f8c8d; font-size: 13px; margin-top: 5px; margin-bottom: 25px; }
+
+        /* KARTU AKUN SIMETRIS */
+        .account-card {
+            background: #f8f9fa;
+            border: 2px dashed #d1d8e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            /* Memastikan kartu juga pas di tengah */
+            width: 100%; 
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            width: 100%; /* Memastikan baris memenuhi kartu */
+        }
+        
+        .info-row:last-child { border-bottom: none; }
+
+        /* Label Kiri */
+        .label {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0; /* Agar label tidak tergencet */
+        }
+
+        /* Ikon Label (Fixed Width supaya lurus) */
+        .label i {
+            width: 24px; 
+            text-align: center;
+            margin-right: 8px;
+            color: #bdc3c7;
+        }
+
+        /* Value Kanan */
+        .value {
+            font-weight: 700;
+            font-size: 15px;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 6px 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 120px; 
+            display: flex;
+            justify-content: center;
+            letter-spacing: 0.5px;
+            /* Agar value tidak melebihi container jika teks panjang */
+            word-break: break-all; 
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 25px;
+            border: 1px solid #c8e6c9;
+            line-height: 1.4;
+            width: 100%; /* Memastikan alert box pas */
+        }
+
+        .alert-box i { font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+
+        /* Tombol Verifikasi */
+        .btn-verif {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%; /* Sekarang 100% akan pas di dalam padding container */
+            padding: 14px;
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-verif:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.5);
+        }
+        
+        .btn-verif::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine { 100% { left: 100%; } }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+    </div>
+
+    <h2>Pendaftaran Sukses!</h2>
+    <p class="desc">Akun VIP Anda siap digunakan.</p>
+
+    <div class="account-card">
+        <div class="info-row">
+            <span class="label">
+                <i class="fas fa-user"></i> Username
+            </span>
+            <span class="value" id="usernameDisplay">...</span>
+        </div>
+        
+        <div class="info-row">
+            <span class="label">
+                <i class="fas fa-key"></i> Password
+            </span>
+            <span class="value" id="passwordDisplay">...</span>
+        </div>
+    </div>
+
+    <div class="alert-box">
+        <i class="fas fa-info-circle"></i>
+        <span><b>Tips:</b> Gunakan metode <b>QRIS</b> saat deposit agar saldo masuk otomatis dalam hitungan detik.</span>
+    </div>
+
+    <a href="https://tawk.to/chat/6978ed21f957841983b37796/1jg05sjd2" target="_blank" class="btn-verif">
+        <i class="fas fa-headset" style="margin-right: 8px;"></i> Verifikasi ke Admin
+    </a>
+
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const user = urlParams.get('user');
+    const pass = urlParams.get('pass');
+
+    // Username Kecil Semua
+    if(user) {
+        document.getElementById('usernameDisplay').textContent = user.toLowerCase(); 
+    } else {
+        document.getElementById('usernameDisplay').textContent = "user baru";
+    }
+
+    // Password Apa Adanya
+    if(pass) {
+        document.getElementById('passwordDisplay').textContent = pass; 
+    } else {
+        document.getElementById('passwordDisplay').textContent = "******";
+    }
+</script>
+
+</body>
+</html>
